@@ -1,6 +1,6 @@
 ---
 title: 'CIM 2026/2027 — Project 3: Titanic, GSS Abortion & Decathlon Data'
-author: "Group Members (Person 1, Person 2, Person 3, Person 4)"
+author: "Kate, Nghia, Greta, Emma"
 date: "`r Sys.Date()`"
 output:
   pdf_document: default
@@ -30,7 +30,7 @@ decathlon <- na.omit(decathlon)
 
 ---
 
-# Question 1 (`titanic`) — [Person 3]
+# Question 1 (`titanic`) — [Greta]
 
 ## 1.1 Classical Test ($H_0: \pi_3 = 0.25$ vs $H_1: \pi_3 < 0.25$)
 
@@ -58,7 +58,7 @@ decathlon <- na.omit(decathlon)
 
 ---
 
-# Question 2 (`gss_abortion`) — [Person 4]
+# Question 2 (`gss_abortion`) — [Emma]
 
 ## 2.1 Non-Parametric Bootstrap $P(\mu_{\text{educ}} \ge 12)$
 
@@ -86,7 +86,7 @@ decathlon <- na.omit(decathlon)
 
 ---
 
-# Question 3 (`gss_abortion`) — [Person 1]
+# Question 3 (`gss_abortion`) — [Kate]
 
 ## 3.1 Kruskal-Wallis Test
 
@@ -120,7 +120,7 @@ decathlon <- na.omit(decathlon)
 
 ---
 
-# Question 4 (`decathlon`) — [Person 2]
+# Question 4 (`decathlon`) — [Nghia]
 
 ## 4.1 Estimate Variance-Covariance Matrix $\Sigma$
 

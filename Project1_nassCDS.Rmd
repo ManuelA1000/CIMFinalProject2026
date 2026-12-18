@@ -1,6 +1,6 @@
 ---
 title: 'CIM 2026/2027 — Project 1: The nassCDS Data'
-author: "Group Members (Person 1, Person 2, Person 3, Person 4)"
+author: "Kate, Nghia, Greta, Emma"
 date: "`r Sys.Date()`"
 output:
   pdf_document: default
@@ -22,7 +22,7 @@ nassCDS <- na.omit(nassCDS)
 
 ---
 
-# Question 1 — [Person 1]
+# Question 1 — [Kate]
 
 ## 1.1 Classical GLM
 
@@ -44,7 +44,7 @@ nassCDS <- na.omit(nassCDS)
 
 ---
 
-# Question 2 — [Person 2]
+# Question 2 — [Nghia]
 
 ## 2.1 Observation Unit $(X_i, Y_i)$
 
@@ -74,7 +74,7 @@ nassCDS <- na.omit(nassCDS)
 
 ---
 
-# Question 3 — [Person 3]
+# Question 3 — [Greta]
 
 ## 3.1 Estimate $\pi_M$ and $\pi_F$
 
@@ -102,7 +102,7 @@ nassCDS <- na.omit(nassCDS)
 
 ---
 
-# Question 4 — [Person 4]
+# Question 4 — [Emma]
 
 ## 4.1 Estimate Ratio Statistic ($\hat{\theta} = \bar{X}_1 / \bar{X}_2$, checking $X_i \ge 0$)
 

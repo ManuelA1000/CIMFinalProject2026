@@ -1,6 +1,6 @@
 ---
 title: 'CIM 2026/2027 — Project 2: The Computers Dataset'
-author: "Group Members (Person 1, Person 2, Person 3, Person 4)"
+author: "Kate, Nghia, Greta, Emma"
 date: "`r Sys.Date()`"
 output:
   pdf_document: default
@@ -22,7 +22,7 @@ Computers <- na.omit(Computers)
 
 ---
 
-# Question 1 — [Person 2]
+# Question 1 — [Nghia]
 
 ## 1.1 Classical OLS
 
@@ -50,7 +50,7 @@ Computers <- na.omit(Computers)
 
 ---
 
-# Question 2 — [Person 1]
+# Question 2 — [Kate]
 
 ## 2.1 Mean Prediction Error (MSE)
 
@@ -72,7 +72,7 @@ Computers <- na.omit(Computers)
 
 ---
 
-# Question 3 — [Person 3]
+# Question 3 — [Greta]
 
 ## 3.1 One-Way ANOVA & Classical $F$-Test
 
@@ -106,7 +106,7 @@ Computers <- na.omit(Computers)
 
 ---
 
-# Question 4 — [Person 4]
+# Question 4 — [Emma]
 
 ## 4.1 4-Fold Cross-Validation Estimate $\hat{\beta}_{1,CV}$
 
