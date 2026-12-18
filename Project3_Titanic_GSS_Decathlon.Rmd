@@ -1,8 +1,10 @@
 ---
-title: "CIM 2026/2027 — Project 3: Titanic, GSS Abortion & Decathlon Data"
+title: 'CIM 2026/2027 — Project 3: Titanic, GSS Abortion & Decathlon Data'
 author: "Group Members (Person 1, Person 2, Person 3, Person 4)"
 date: "`r Sys.Date()`"
-output: html_document
+output:
+  pdf_document: default
+  html_document: default
 ---
 
 ```{r p3-setup, include=FALSE}

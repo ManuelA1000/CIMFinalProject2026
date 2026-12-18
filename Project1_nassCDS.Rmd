@@ -1,8 +1,10 @@
 ---
-title: "CIM 2026/2027 — Project 1: The nassCDS Data"
+title: 'CIM 2026/2027 — Project 1: The nassCDS Data'
 author: "Group Members (Person 1, Person 2, Person 3, Person 4)"
 date: "`r Sys.Date()`"
-output: html_document
+output:
+  pdf_document: default
+  html_document: default
 ---
 
 ```{r p1-setup, include=FALSE}
