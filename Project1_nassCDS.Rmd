@@ -1,0 +1,133 @@
+---
+title: "CIM 2026/2027 — Project 1: The nassCDS Data"
+author: "Group Members (Person 1, Person 2, Person 3, Person 4)"
+date: "`r Sys.Date()`"
+output: html_document
+---
+
+```{r p1-setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, warning = FALSE, message = FALSE, fig.path = "figures/figures1/")
+source("R/00_setup.R")
+```
+
+# Data Import (Complete Case Analysis)
+
+```{r p1-data}
+library("DAAG")
+data(nassCDS)
+nassCDS <- na.omit(nassCDS)
+```
+
+---
+
+# Question 1 — [Person 1]
+
+## 1.1 Classical GLM
+
+```{r p1-q1-1}
+
+```
+
+## 1.2 Odds Ratio & Parametric Bootstrap Test ($H_0: OR = 1$)
+
+```{r p1-q1-2}
+
+```
+
+## 1.3 Non-Parametric Bootstrap for $\pi_{33}$ (Distribution, SE, 90% Bootstrap-$t$ CI)
+
+```{r p1-q1-3}
+
+```
+
+---
+
+# Question 2 — [Person 2]
+
+## 2.1 Observation Unit $(X_i, Y_i)$
+
+## 2.2 Odds Ratio & 95% CI (`oddsratio`)
+
+```{r p1-q2-2}
+
+```
+
+## 2.3 Parametric Bootstrap 95% CI for OR
+
+```{r p1-q2-3}
+
+```
+
+## 2.4 Permutation Chi-Square Test
+
+```{r p1-q2-4}
+
+```
+
+## 2.5 Non-Parametric Bootstrap & Jackknife for $\pi_{22}$ and $\pi_{12}$
+
+```{r p1-q2-5}
+
+```
+
+---
+
+# Question 3 — [Person 3]
+
+## 3.1 Estimate $\pi_M$ and $\pi_F$
+
+```{r p1-q3-1}
+
+```
+
+## 3.2 Classical Two-Sample Test
+
+```{r p1-q3-2}
+
+```
+
+## 3.3 Parametric Bootstrap Test
+
+```{r p1-q3-3}
+
+```
+
+## 3.4 Non-Parametric Bootstrap 95% CI for $\pi_M - \pi_F$
+
+```{r p1-q3-4}
+
+```
+
+---
+
+# Question 4 — [Person 4]
+
+## 4.1 Estimate Ratio Statistic ($\hat{\theta} = \bar{X}_1 / \bar{X}_2$, checking $X_i \ge 0$)
+
+```{r p1-q4-1}
+
+```
+
+## 4.2 Bootstrap & Jackknife Standard Error
+
+```{r p1-q4-2}
+
+```
+
+## 4.3 95% Bootstrap Confidence Interval
+
+```{r p1-q4-3}
+
+```
+
+## 4.4 Equivalence Probability $P(0.98 \le \hat{\theta} \le 1.06)$
+
+```{r p1-q4-4}
+
+```
+
+## 4.5 One-Sided Test ($H_0: \theta = 1$ vs $H_1: \theta > 1$)
+
+```{r p1-q4-5}
+
+```

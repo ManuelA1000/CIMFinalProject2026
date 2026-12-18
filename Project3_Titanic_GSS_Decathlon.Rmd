@@ -1,0 +1,145 @@
+---
+title: "CIM 2026/2027 — Project 3: Titanic, GSS Abortion & Decathlon Data"
+author: "Group Members (Person 1, Person 2, Person 3, Person 4)"
+date: "`r Sys.Date()`"
+output: html_document
+---
+
+```{r p3-setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, warning = FALSE, message = FALSE, fig.path = "figures/figures3/")
+source("R/00_setup.R")
+```
+
+# Data Import (Complete Case Analysis)
+
+```{r p3-data}
+library(lgrdata)
+data(titanic)
+titanic <- na.omit(titanic)
+
+library(stevedata)
+data(gss_abortion)
+gss_abortion <- na.omit(gss_abortion)
+
+library(FactoMineR)
+data(decathlon)
+decathlon <- na.omit(decathlon)
+```
+
+---
+
+# Question 1 (`titanic`) — [Person 3]
+
+## 1.1 Classical Test ($H_0: \pi_3 = 0.25$ vs $H_1: \pi_3 < 0.25$)
+
+```{r p3-q1-1}
+
+```
+
+## 1.2 Parametric Bootstrap Test
+
+```{r p3-q1-2}
+
+```
+
+## 1.3 Non-Parametric Bootstrap Test
+
+```{r p3-q1-3}
+
+```
+
+## 1.4 Non-Parametric Bootstrap 95% CI for $\pi_3$
+
+```{r p3-q1-4}
+
+```
+
+---
+
+# Question 2 (`gss_abortion`) — [Person 4]
+
+## 2.1 Non-Parametric Bootstrap $P(\mu_{\text{educ}} \ge 12)$
+
+```{r p3-q2-1}
+
+```
+
+## 2.2 One-Sample $t$-Test ($H_0: \mu_{\text{educ}} = 13$ vs $H_1: \mu_{\text{educ}} > 13$)
+
+```{r p3-q2-2}
+
+```
+
+## 2.3 Non-Parametric Bootstrap Test
+
+```{r p3-q2-3}
+
+```
+
+## 2.4 Semi-Parametric Bootstrap Test
+
+```{r p3-q2-4}
+
+```
+
+---
+
+# Question 3 (`gss_abortion`) — [Person 1]
+
+## 3.1 Kruskal-Wallis Test
+
+```{r p3-q3-1}
+
+```
+
+## 3.2 Bootstrap 95% CI for $\mu_1 - \mu_2$ Using $M_1, M_2$
+
+```{r p3-q3-2}
+
+```
+
+## 3.3 Parametric Bootstrap Test Using $t_m$
+
+```{r p3-q3-3}
+
+```
+
+## 3.4 Compare Distributions of Test Statistics
+
+```{r p3-q3-4}
+
+```
+
+## 3.5 Bias of $\hat{\theta}_1$ and $\hat{\theta}_2$ (Non-Parametric Bootstrap & Jackknife)
+
+```{r p3-q3-5}
+
+```
+
+---
+
+# Question 4 (`decathlon`) — [Person 2]
+
+## 4.1 Estimate Variance-Covariance Matrix $\Sigma$
+
+```{r p3-q4-1}
+
+```
+
+## 4.2 Non-Parametric Bootstrap 95% CI for $\sigma_{13}$
+
+```{r p3-q4-2}
+
+```
+
+## 4.3 Parametric & Non-Parametric Bootstrap Test ($\Sigma_0$ vs $\Sigma_1$)
+
+```{r p3-q4-3}
+
+```
+
+## 4.4 Visualize Distribution of $\hat{\sigma}_{12}, \hat{\sigma}_{13}, \hat{\sigma}_{23}$ Under $H_0$
+
+```{r p3-q4-4}
+
+```

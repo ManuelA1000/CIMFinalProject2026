@@ -1,0 +1,131 @@
+---
+title: "CIM 2026/2027 — Project 2: The Computers Dataset"
+author: "Group Members (Person 1, Person 2, Person 3, Person 4)"
+date: "`r Sys.Date()`"
+output: html_document
+---
+
+```{r p2-setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, warning = FALSE, message = FALSE, fig.path = "figures/figures2/")
+source("R/00_setup.R")
+```
+
+# Data Import (Complete Case Analysis)
+
+```{r p2-data}
+library(Ecdat)
+data("Computers")
+Computers <- na.omit(Computers)
+```
+
+---
+
+# Question 1 — [Person 2]
+
+## 1.1 Classical OLS
+
+```{r p2-q1-1}
+
+```
+
+## 1.2 Likelihood Ratio Test ($H_0: \beta_2 = 0$)
+
+```{r p2-q1-2}
+
+```
+
+## 1.3 Parametric & Non-Parametric Bootstrap LRT
+
+```{r p2-q1-3}
+
+```
+
+## 1.4 Permutation Test
+
+```{r p2-q1-4}
+
+```
+
+---
+
+# Question 2 — [Person 1]
+
+## 2.1 Mean Prediction Error (MSE)
+
+```{r p2-q2-1}
+
+```
+
+## 2.2 Leave-One-Out Cross-Validation (LOOCV) MSE
+
+```{r p2-q2-2}
+
+```
+
+## 2.3 Predicted Price ($X_1 = 528, X_2 = 33$) & Non-Parametric Bootstrap 95% CI
+
+```{r p2-q2-3}
+
+```
+
+---
+
+# Question 3 — [Person 3]
+
+## 3.1 One-Way ANOVA & Classical $F$-Test
+
+```{r p2-q3-1}
+
+```
+
+## 3.2 Non-Parametric Bootstrap Test
+
+```{r p2-q3-2}
+
+```
+
+## 3.3 Semi-Parametric Bootstrap Test
+
+```{r p2-q3-3}
+
+```
+
+## 3.4 Permutation Test
+
+```{r p2-q3-4}
+
+```
+
+## 3.5 Parametric Bootstrap 90% CI for $\theta = \mu_{33} - \mu_{66}$
+
+```{r p2-q3-5}
+
+```
+
+---
+
+# Question 4 — [Person 4]
+
+## 4.1 4-Fold Cross-Validation Estimate $\hat{\beta}_{1,CV}$
+
+```{r p2-q4-1}
+
+```
+
+## 4.2 Cross-Validation Score $CV(\beta_1)$
+
+```{r p2-q4-2}
+
+```
+
+## 4.3 Plot $CV(\beta_1)$ vs Grid of $\beta_1$
+
+```{r p2-q4-3}
+
+```
+
+## 4.4 Compare MSE of $\hat{\beta}_{1,CV}$ to OLS MSE
+
+```{r p2-q4-4}
+
+```
