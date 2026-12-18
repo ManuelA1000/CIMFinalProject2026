@@ -44,10 +44,11 @@ CIM2026/
 
 No need to install Git separately; GitHub Desktop includes everything built in.
 
-1. **Install & sign in:** Download [GitHub Desktop](https://desktop.github.com) and sign in with your GitHub account.
-2. **Clone the repo:** Go to **File → Clone Repository → GitHub.com**, select **`ManuelA1000/CIMFinalProject2026`**, choose a folder on your computer, and click **Clone**.
+1. **Create a GitHub account & install GitHub Desktop:** Create a free account at [github.com](https://github.com), download [GitHub Desktop](https://desktop.github.com), and sign in.
+2. **Clone the repo right away (no invite needed yet):** Go to **File → Clone Repository → URL**, paste `https://github.com/ManuelA1000/CIMFinalProject2026.git`, choose a folder on your computer, and click **Clone**. You can start working locally immediately.
 3. **Open in RStudio:** Double-click **`CIM2026.Rproj`** inside the cloned folder.
-4. **Every time you work:**
+4. **Get push access:** Send your GitHub username to Manuel so you can be added as a collaborator, and accept the email invite (only needed when you are ready to push your changes back).
+5. **Every time you work:**
    - **Before editing:** Click **Fetch origin → Pull origin** in GitHub Desktop so you have everyone's latest changes.
    - **After editing:** Write a short summary (e.g., `Add Project 1 Q2 solution`), click **Commit to main**, then click **Push origin**.
 
