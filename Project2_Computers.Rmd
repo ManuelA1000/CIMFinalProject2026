@@ -27,25 +27,319 @@ Computers <- na.omit(Computers)
 ## 1.1 Classical OLS
 
 ```{r p2-q1-1}
-
+# Fit the full linear regression model
+q1_fit_full <- lm(price ~ hd + speed, data = Computers)
+q1_model_summary <-summary(q1_fit_full)
+q1_model_summary
+# Estimated regression coefficients
+q1_coef <- as.data.frame(coef(summary(q1_fit_full)))
+q1_coef[, 4] <- format.pval(q1_coef[, 4], digits = 3, eps = 0.001)
+knitr::kable(
+  q1_coef,
+  digits = 4,
+  caption = "OLS estimates for the computer price model"
+)
+# Model fit statistics
+data.frame(
+  N = nobs(q1_fit_full),
+  R_squared = q1_model_summary$r.squared,
+  Adjusted_R_squared = q1_model_summary$adj.r.squared,
+  Residual_SE = q1_model_summary$sigma
+)
 ```
 
 ## 1.2 Likelihood Ratio Test ($H_0: \beta_2 = 0$)
 
 ```{r p2-q1-2}
-
+# Fit the reduced model under H0
+q1_fit_null <- lm(price ~ hd, data = Computers)
+# Log-likelihoods
+q1_ll_null <- as.numeric(logLik(q1_fit_null))
+q1_ll_full <- as.numeric(logLik(q1_fit_full))
+# Observed likelihood ratio statistic
+q1_lrt_obs <- 2 * (q1_ll_full - q1_ll_null)
+# Degrees of freedom
+q1_df <- 1
+# Classical p-value
+q1_p_classical <- pchisq(
+  q1_lrt_obs,
+  df = q1_df,
+  lower.tail = FALSE
+)
+# Results
+knitr::kable(
+  data.frame(
+    LogLik_Null = q1_ll_null,
+    LogLik_Full = q1_ll_full,
+    LRT = q1_lrt_obs,
+    DF = q1_df,
+    P_value = format.pval(q1_p_classical, digits = 4)
+  ),
+  digits = 4,
+  caption = "Classical likelihood ratio test"
+)
 ```
 
 ## 1.3 Parametric & Non-Parametric Bootstrap LRT
 
-```{r p2-q1-3}
+```{r p2-q1-3a}
+q1_n <- nrow(Computers)
+# Estimated mean and standard deviation under H0
+q1_mu_null <- fitted(q1_fit_null)
+q1_sigma_null <- sigma(q1_fit_null)
+# Store bootstrap LRT statistics
+q1_lrt_pb <- numeric(B)
 
+for (b in seq_len(B)) {
+  # Generate bootstrap data under H0
+  q1_boot <- Computers
+  q1_boot$price <- rnorm(
+    q1_n,
+    mean = q1_mu_null,
+    sd = q1_sigma_null
+  )
+  # Fit reduced and full models
+  q1_null_b <- lm(price ~ hd, data = q1_boot)
+  q1_full_b <- lm(price ~ hd + speed, data = q1_boot)
+  # Bootstrap LRT statistic
+  q1_lrt_pb[b] <- 2 * (
+    as.numeric(logLik(q1_full_b)) -
+    as.numeric(logLik(q1_null_b))
+  )
+}
+
+# Monte Carlo p-value
+q1_p_pb <- (sum(q1_lrt_pb >= q1_lrt_obs) + 1) / (B + 1)
+q1_p_pb
+summary(q1_lrt_pb)
+```
+
+```{r p2-q1-3a}
+# Q1.3a: Parametric bootstrap
+q1_n <- nrow(Computers)
+# Estimated mean and standard deviation under H0
+q1_mu_null <- fitted(q1_fit_null)
+q1_sigma_null <- sigma(q1_fit_null)
+# Store bootstrap LRT statistics
+q1_lrt_pb <- numeric(B)
+
+for (b in seq_len(B)) {
+  # Generate bootstrap data under H0
+  q1_boot <- Computers
+  q1_boot$price <- rnorm(
+    q1_n,
+    mean = q1_mu_null,
+    sd = q1_sigma_null
+  )
+  # Fit reduced and full models
+  q1_null_b <- lm(price ~ hd, data = q1_boot)
+  q1_full_b <- lm(price ~ hd + speed, data = q1_boot)
+  # Bootstrap LRT statistic
+  q1_lrt_pb[b] <- 2 * (
+    as.numeric(logLik(q1_full_b)) -
+    as.numeric(logLik(q1_null_b))
+  )
+}
+
+# Monte Carlo p-value
+q1_p_pb <- (sum(q1_lrt_pb >= q1_lrt_obs) + 1) / (B + 1)
+q1_p_pb
+summary(q1_lrt_pb)
+
+hist(
+  q1_lrt_pb,
+  breaks = 50,
+  probability = TRUE,
+  col = "lightblue",
+  border = "white",
+  main = "Parametric Bootstrap LRT Distribution",
+  xlab = "Likelihood Ratio Statistic"
+)
+
+curve(
+  dchisq(x, df = 1),
+  from = 0.01,
+  to = max(q1_lrt_pb),
+  add = TRUE,
+  col = "red",
+  lwd = 2
+)
+
+legend(
+  "topright",
+  legend = c("Parametric bootstrap", "Chi-square (df = 1)"),
+  fill = c("lightblue", NA),
+  border = c("white", NA),
+  lty = c(NA, 1),
+  col = c("lightblue", "red"),
+  bty = "n"
+)
+```
+
+```{r p2-q1-3b}
+# Q1.3b: Non-parametric bootstrap
+# Construct the empirical data under H0
+q1_data_null <- Computers
+q1_data_null$price <- Computers$price -
+  coef(q1_fit_full)["speed"] * Computers$speed
+# Verify that H0 is satisfied
+q1_check_null <- lm(
+  price ~ hd + speed,
+  data = q1_data_null
+)
+coef(q1_check_null)
+# Store non-parametric bootstrap LRT statistics
+q1_lrt_np <- numeric(B)
+
+for (b in seq_len(B)) {
+  # Resample observations under H0
+  q1_index_b <- sample(
+    seq_len(q1_n),
+    size = q1_n,
+    replace = TRUE
+  )
+  q1_boot <- q1_data_null[q1_index_b, ]
+  # Fit reduced and full models
+  q1_null_b <- lm(price ~ hd, data = q1_boot)
+  q1_full_b <- lm(price ~ hd + speed, data = q1_boot)
+  # Bootstrap LRT statistic
+  q1_lrt_np[b] <- 2 * (
+    as.numeric(logLik(q1_full_b)) -
+    as.numeric(logLik(q1_null_b))
+  )
+}
+
+# Monte Carlo p-value
+q1_p_np <- (sum(q1_lrt_np >= q1_lrt_obs) + 1) / (B + 1)
+q1_p_np
+summary(q1_lrt_np)
+
+hist(
+  q1_lrt_np,
+  breaks = 50,
+  probability = TRUE,
+  col = "lightgreen",
+  border = "white",
+  main = "Non-parametric Bootstrap LRT Distribution",
+  xlab = "Likelihood Ratio Statistic"
+)
+
+curve(
+  dchisq(x, df = 1),
+  from = 0.01,
+  to = max(q1_lrt_np),
+  add = TRUE,
+  col = "red",
+  lwd = 2
+)
+
+legend(
+  "topright",
+  legend = c("Non-parametric bootstrap", "Chi-square (df = 1)"),
+  fill = c("lightgreen", NA),
+  border = c("white", NA),
+  lty = c(NA, 1),
+  col = c("lightgreen", "red"),
+  bty = "n"
+)
+```
+
+```{r p2-q1-3c}
+# Q1.3c: Comparison of LRT distributions
+q1_comparison <- data.frame(
+  Statistic = c(
+    "First quartile",
+    "Median",
+    "Mean",
+    "Third quartile",
+    "95th percentile"
+  ),
+  Theoretical = c(
+    qchisq(0.25, df = 1),
+    qchisq(0.50, df = 1),
+    1,
+    qchisq(0.75, df = 1),
+    qchisq(0.95, df = 1)
+  ),
+  Parametric = c(
+    quantile(q1_lrt_pb, 0.25),
+    median(q1_lrt_pb),
+    mean(q1_lrt_pb),
+    quantile(q1_lrt_pb, 0.75),
+    quantile(q1_lrt_pb, 0.95)
+  ),
+  Non_parametric = c(
+    quantile(q1_lrt_np, 0.25),
+    median(q1_lrt_np),
+    mean(q1_lrt_np),
+    quantile(q1_lrt_np, 0.75),
+    quantile(q1_lrt_np, 0.95)
+  )
+)
+knitr::kable(
+  q1_comparison,
+  digits = 4,
+  caption = "Comparison of theoretical and bootstrap LRT distributions"
+)
 ```
 
 ## 1.4 Permutation Test
 
 ```{r p2-q1-4}
+# Fitted values and residuals under H0
+q1_mu_null <- fitted(q1_fit_null)
+q1_res_null <- residuals(q1_fit_null)
+# Store permutation LRT statistics
+q1_lrt_perm <- numeric(B)
 
+for (b in seq_len(B)) {
+  # Permute residuals without replacement
+  q1_perm <- Computers
+  q1_perm$price <- q1_mu_null +
+    sample(q1_res_null, replace = FALSE)
+  # Fit reduced and full models
+  q1_null_b <- lm(price ~ hd, data = q1_perm)
+  q1_full_b <- lm(price ~ hd + speed, data = q1_perm)
+  # Permutation LRT statistic
+  q1_lrt_perm[b] <- 2 * (
+    as.numeric(logLik(q1_full_b)) -
+    as.numeric(logLik(q1_null_b))
+  )
+}
+
+# Monte Carlo p-value
+q1_p_perm <- (sum(q1_lrt_perm >= q1_lrt_obs) + 1) / (B + 1)
+q1_p_perm
+summary(q1_lrt_perm)
+
+hist(
+  q1_lrt_perm,
+  breaks = 50,
+  probability = TRUE,
+  col = "lightyellow",
+  border = "white",
+  main = "Permutation LRT Distribution",
+  xlab = "Likelihood Ratio Statistic"
+)
+
+curve(
+  dchisq(x, df = 1),
+  from = 0.01,
+  to = max(q1_lrt_perm),
+  add = TRUE,
+  col = "red",
+  lwd = 2
+)
+
+legend(
+  "topright",
+  legend = c("Permutation", "Chi-square (df = 1)"),
+  fill = c("lightyellow", NA),
+  border = c("white", NA),
+  lty = c(NA, 1),
+  col = c("lightyellow", "red"),
+  bty = "n"
+)
 ```
 
 ---
